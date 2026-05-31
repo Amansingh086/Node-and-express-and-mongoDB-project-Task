@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MongoDB Notes</p>
+            <h1>Notes</h1>
+          </div>
+          <button class="icon-button" id="refreshBtn" type="button" title="Refresh notes" aria-label="Refresh notes">
+            &#8635;
+          </button>
+        </header>
+
+        <section class="editor-panel" aria-label="Note editor">
+          <form id="noteForm">
+            <input type="hidden" id="noteId" />
+            <div class="field-grid">
+              <label>
+                <span>Title</span>
+                <input id="title" name="title" type="text" placeholder="Project ideas" required />
+              </label>
+              <label class="pin-toggle">
+                <input id="isPinned" name="isPinned" type="checkbox" />
+                <span>Pin</span>
+              </label>
+            </div>
+            <label>
+              <span>Content</span>
+              <textarea id="content" name="content" rows="5" placeholder="Write your note..." required></textarea>
+            </label>
+            <div class="actions">
+              <button class="secondary-button" id="cancelBtn" type="button">Clear</button>
+              <button class="primary-button" type="submit">Save Note</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="notes-area" aria-label="Saved notes">
+          <div class="section-heading">
+            <h2>Saved Notes</h2>
+            <span id="noteCount">0 notes</span>
+          </div>
+          <div class="status" id="status">Loading notes...</div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
